@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI额度" />
+  <title>AI 额度管家</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" data-icon="sparkle"></div>
+        <div class="brand-text">
+          <h1 class="brand-title">AI 额度管家</h1>
+          <div class="status" id="syncStatus"><span class="status-dot"></span><span id="syncStatusText">正在连接…</span></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btnSwitchAgy" hidden title="切换反重力账号并读取"><span data-icon="user"></span><span class="label">换号读取</span></button>
+        <button class="btn btn-ghost" id="btnMobileAccess" title="在手机上查看"><span data-icon="phone"></span><span class="label">手机看</span></button>
+        <button class="btn btn-primary" id="btnSyncNow" title="立即刷新"><span data-icon="refresh"></span><span class="label">刷新</span></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="panel hero-main" id="heroMain" data-accent="gemini">
+        <div class="eyebrow">现在优先用</div>
+        <div class="hero-row">
+          <div class="hero-id">
+            <div class="hero-name" id="recTopName">—</div>
+            <span class="hero-pool" id="recTopPool">读取中</span>
+          </div>
+          <div class="hero-metric">
+            <div><span class="num" id="recTopEff">--</span><span class="unit">%</span></div>
+            <div class="cap">可用额度</div>
+          </div>
+        </div>
+        <p class="hero-reason" id="recTopReason"></p>
+        <ul class="strategy" id="recStrategies" hidden></ul>
+      </div>
+
+      <div class="panel hero-side">
+        <div class="eyebrow">下一次回血</div>
+        <div class="next-name" id="nextResetName">—</div>
+        <div class="next-bucket" id="nextResetBucket"></div>
+        <div class="next-cd mono" id="nextResetCd">--:--:--</div>
+        <div class="next-at" id="nextResetAt"></div>
+        <div class="stats">
+          <div class="stat" style="--c: var(--ok)"><b id="statReady">0</b><span>满血</span></div>
+          <div class="stat" style="--c: var(--gemini)"><b id="statActive">0</b><span>计时中</span></div>
+          <div class="stat" style="--c: var(--danger)"><b id="statCooling">0</b><span>冷却</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 class="section-title">账号</h2>
+      <span class="section-hint">圆环上的小圆点 = 理想配速位置</span>
+    </div>
+    <main class="grid" id="cardsGrid">
+      <div class="panel skeleton"></div>
+      <div class="panel skeleton"></div>
+      <div class="panel skeleton"></div>
+    </main>
+
+    <footer class="foot">数据来源：反重力 agy usage · Codex 本地日志 · 私有 Gist 云同步</footer>
+  </div>
+
+  <div class="modal" id="editModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="modalTitle">调整额度</div>
+          <div class="sheet-sub" id="modalSub"></div>
+        </div>
+        <button class="icon-btn" id="btnCloseEdit" aria-label="关闭" data-icon="close"></button>
+      </div>
+      <div class="sheet-body" id="editModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="lanModal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">在手机上查看</div>
+          <div class="sheet-sub">电脑关机也能随时打开</div>
+        </div>
+        <button class="icon-btn" id="btnCloseLan" aria-label="关闭" data-icon="close"></button>
+      </div>
+      <div class="sheet-body" id="lanModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

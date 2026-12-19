@@ -1,0 +1,17 @@
+{
+  "name": "AI 额度管家",
+  "short_name": "AI额度",
+  "description": "反重力 (Gemini + Claude) 与 ChatGPT Plus 5小时/周额度跨端监控",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
